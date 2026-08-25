@@ -2,7 +2,7 @@
 
 **Status:** Canonical architecture contract, pending independent verification by Rune  
 **Owner:** HBC XO / HOD Systems  
-**Contract version:** 1.0.0  
+**Contract version:** 1.0.1  
 **Document date:** 2026-08-25
 
 ## 1. Purpose and scope
@@ -40,7 +40,7 @@ The envelope is intentionally closed. No seventh shared field may be added witho
 | `source_id` | String | Yes | Stable identifier for the source or source event. It must be non-empty, reproducible within the producing system, and sufficiently specific to distinguish the origin. | `meta_ad_library_ZA` | `elize_maximed_20260825` | `organic_content_tiktok_ZA_20260825` |
 | `domain_tag` | String enum-like tag | Yes | A non-empty domain identifier owned by the adapter registry. v1.0 examples are `ad_creative`, `pharmacy_script`, and `organic_content`. Unknown tags must be rejected until registered. | `ad_creative` | `pharmacy_script` | `organic_content` |
 | `period_start` | ISO 8601 datetime string | Yes | A valid ISO 8601 datetime with an explicit timezone or UTC marker. It identifies the beginning of the observation period. | `2026-08-25T00:00:00Z` | `2026-08-25T09:00:00+02:00` | `2026-08-24T00:00:00Z` |
-| `period_end` | ISO 8601 datetime string | Yes | A valid ISO 8601 datetime with an explicit timezone or UTC marker. It identifies the end of the observation period and must not precede `period_start`. | `2026-08-25T23:59:59Z` | `2026-08-25T09:30:00+02:00` | `2026-08-25T23:59:59Z` |
+| `period_end` | ISO 8601 datetime string | Yes | A valid ISO 8601 datetime with an explicit timezone or UTC marker. It identifies the end of the observation period and must not precede `period_start`. **`period_end` may not be null.** For observations where the source period has no confirmed end (e.g. an active ad still running at time of capture), `period_end` must be set to the observation snapshot datetime — the datetime the record was retrieved from the source. Open-interval semantics (e.g. `still_active: true`) are carried in the domain payload, not the shared envelope. | `2026-08-25T23:59:59Z` | `2026-08-25T09:30:00+02:00` | `2026-08-25T23:59:59Z` |
 | `schema_version` | Semver string | Yes | A valid semantic version such as `1.0.0`. It identifies the envelope and contract semantics used by the producer. It must be bumped when field definitions, validation rules, or `engagement_definition_version` semantics change. | `1.0.0` | `1.0.0` | `1.0.0` |
 
 ### 2.2 Envelope semantics by domain
